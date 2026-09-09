@@ -1,0 +1,26 @@
+{% comment %}
+  文档列表。入参：include.entries（条目数组）、include.empty（无内容时的提示文案）
+{% endcomment %}
+{% assign entries = include.entries %}
+{% if entries and entries != empty %}
+  <ul class="doclist">
+    {% for e in entries %}
+      <li class="doc">
+        <a class="doc-link" href="{{ e.url | relative_url }}"{% if e.external %} target="_blank" rel="noopener"{% endif %}>
+          <span class="kind kind-{{ e.kind }}">{{ e.kind }}</span>
+          <span class="doc-body">
+            <span class="doc-title">{{ e.title }}</span>
+            {% if e.summary != "" %}<span class="doc-desc">{{ e.summary }}</span>{% endif %}
+          </span>
+          <span class="doc-meta">
+            {% if e.group %}<span class="tag">{{ e.group }}</span>{% endif %}
+            {% if e.size %}<span class="size">{{ e.size }}</span>{% endif %}
+            <time datetime="{{ e.date | date_to_xmlschema }}">{{ e.date | date: "%Y-%m-%d" }}</time>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">{{ include.empty | default: "这里还没有文档。" }}</p>
+{% endif %}

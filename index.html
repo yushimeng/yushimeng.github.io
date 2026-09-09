@@ -1,61 +1,24 @@
 ---
 layout: default
-title: Home
 ---
+{% assign all = site.data.doc_index %}
 
-{% if page.url == "/" %}
+<header class="page-head">
+  <h1>{{ site.tagline }}</h1>
+  <p class="lede">{{ site.description }}</p>
+  <p class="meta">共 {{ all | size }} 篇 · 按 <kbd>/</kbd> 搜索</p>
+</header>
 
-<!-- Featured
-================================================== -->
-<section class="featured-posts">
-    <div class="section-title">
-        <h2><span>Featured</span></h2>
-    </div>
-    <div class="row">
-
-    {% for post in site.posts %}
-
-        {% if post.featured == true %}
-
-            {% include featuredbox.html %}
-
-        {% endif %}
-
-    {% endfor %}
-
-    </div>
-</section>
-
-{% endif %}
-
-<!-- Posts Index
-================================================== -->
-<section class="recent-posts">
-
-    <div class="section-title">
-
-        <h2><span>All Stories</span></h2>
-
-    </div>
-
-    <div class="row listrecent">
-
-        {% for post in paginator.posts %}
-
-        {% include postbox.html %}
-
-        {% endfor %}
-
-    </div>
-
-</section>
-
-<!-- Pagination
-================================================== -->
-<div class="bottompagination">
-<div class="pointerup"><i class="fa fa-caret-up"></i></div>
-<span class="navigation" role="navigation">
-    {% include pagination.html %}
-</span>
+<div class="cat-grid">
+  {% for cat in site.data.doc_categories %}
+    <a class="cat-card" href="{{ cat.url | relative_url }}">
+      <h3>{{ cat.name }}</h3>
+      {% if cat.desc != "" %}<p>{{ cat.desc }}</p>{% endif %}
+      <span class="count">{{ cat.count }} 篇</span>
+    </a>
+  {% endfor %}
 </div>
 
+{% assign recent = all | slice: 0, 20 %}
+<h2 class="section-head">最近更新 <span class="count">{{ recent | size }} / {{ all | size }}</span></h2>
+{% include doclist.html entries=recent empty="还没有文档。往 docs/ 下的分类目录里丢 .md、.pdf、.html 文件，构建后就会出现在这里。" %}

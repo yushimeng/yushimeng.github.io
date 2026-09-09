@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% assign cat = site.data.doc_categories | where: "slug", page.category_slug | first %}
+
+<article class="doc-page">
+  <header class="page-head">
+    {% if cat %}
+      <p class="crumb"><a href="{{ cat.url | relative_url }}">{{ cat.name }}</a>{% if page.group %} <span>/</span> {{ page.group }}{% endif %}</p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      {% if page.tags and page.tags != empty %}
+        {% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+      {% endif %}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

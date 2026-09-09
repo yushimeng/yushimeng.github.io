@@ -1,20 +1,11 @@
 source "https://rubygems.org"
 
-# Hello! This is where you manage which Jekyll version is used to run.
-# When you want to use a different version, change it below, save the
-# file and run `bundle install`. Run Jekyll with `bundle exec`, like so:
-#
-#     bundle exec jekyll serve
-#
+# 站点不依赖任何 Jekyll 插件 gem：
+# docs/ 索引、分类页、搜索索引、sitemap 都由 _plugins/doc_index.rb 和模板自己生成。
+gem "jekyll", "~> 4.3"
 
-# If you have any plugins, put them here!
-gem 'wdm', '>= 0.1.0' if Gem.win_platform?
-group :jekyll_plugins do
-    gem 'jekyll-feed'
-    gem 'jekyll-sitemap'
-    gem 'jekyll-paginate'
-    gem 'jekyll-seo-tag'
-    gem 'jekyll-archives'
-    gem 'kramdown'
-    gem 'rouge'
-end
+# Ruby 3.4 起不再内置
+gem "csv"
+gem "base64"
+gem "bigdecimal"
+gem "logger"

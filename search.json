@@ -1,0 +1,20 @@
+---
+layout: null
+sitemap: false
+---
+[
+{%- assign idx = site.data.doc_index -%}
+{%- for e in idx -%}
+{
+"t": {{ e.title | jsonify }},
+"u": {{ e.url | relative_url | jsonify }},
+"k": {{ e.kind | jsonify }},
+"c": {{ e.category | jsonify }},
+"g": {{ e.group | jsonify }},
+"d": {{ e.date | date: "%Y-%m-%d" | jsonify }},
+"x": {{ e.external | jsonify }},
+"b": {{ e.summary | append: " " | append: e.body | strip | truncate: 1200 | jsonify }},
+"s": {{ e.group | default: "" | append: " " | append: e.title | strip | jsonify }}
+}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]

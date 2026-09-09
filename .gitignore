@@ -1,5 +1,11 @@
 _site
+# 锁文件与平台绑定（本地 arm64 / CI linux），交给各自解析
+Gemfile.lock
+.jekyll-cache
+.jekyll-metadata
+.sass-cache
+vendor
+.bundle
 .DS_Store
 *.swp
-.sass-cache
 *~

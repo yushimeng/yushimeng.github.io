@@ -1,0 +1,23 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ '/' | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- for cat in site.data.doc_categories %}
+  <url>
+    <loc>{{ cat.url | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- endfor %}
+  {%- for e in site.data.doc_index %}
+  <url>
+    <loc>{{ e.url | absolute_url }}</loc>
+    <lastmod>{{ e.date | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- endfor %}
+</urlset>

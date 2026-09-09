@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign entries = site.data.doc_index | where: "category", page.category_slug %}
+
+<header class="page-head">
+  <h1>{{ page.title }}</h1>
+  {% if page.description != "" %}<p class="lede">{{ page.description }}</p>{% endif %}
+  <p class="meta">{{ entries | size }} 篇</p>
+</header>
+
+{% assign grouped = entries | where_exp: "e", "e.group" %}
+{% assign ungrouped = entries | where_exp: "e", "e.group == nil" %}
+
+{% if grouped != empty %}
+  {% include doclist.html entries=ungrouped empty="" %}
+  {% assign groups = grouped | group_by: "group" | sort: "name" %}
+  {% for g in groups %}
+    <h2 class="group-head">{{ g.name }} <span class="count">{{ g.items | size }}</span></h2>
+    {% include doclist.html entries=g.items %}
+  {% endfor %}
+{% else %}
+  {%- capture empty_hint -%}这个分类下还没有文档。往 docs/{{ page.category_slug }}/ 里丢 .md、.pdf、.html 文件就会出现在这里。{%- endcapture -%}
+  {% include doclist.html entries=entries empty=empty_hint %}
+{% endif %}

@@ -1,0 +1,17 @@
+<aside class="sidebar" id="sidebar">
+  <nav aria-label="分类导航">
+    <a class="side-link {% if page.url == '/' %}is-active{% endif %}" href="{{ '/' | relative_url }}">
+      <span>全部文档</span>
+      <span class="count">{{ site.data.doc_index | size }}</span>
+    </a>
+
+    <p class="side-heading">分类</p>
+    {% for cat in site.data.doc_categories %}
+      <a class="side-link {% if page.category_slug == cat.slug %}is-active{% endif %}"
+         href="{{ cat.url | relative_url }}">
+        <span>{{ cat.name }}</span>
+        <span class="count">{{ cat.count }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+</aside>
