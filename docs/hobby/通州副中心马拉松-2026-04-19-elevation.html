@@ -1,0 +1,292 @@
+<title>2026 北京通州副中心马拉松爬升剖面</title>
+<style>
+*{box-sizing:border-box}
+.viz-root{
+  color-scheme:light;
+  --surface-1:#fcfcfb; --plane:#f9f9f7;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,0.10);
+  --series-1:#2a78d6; --series-2:#eb6834;
+  background:var(--plane); color:var(--text-primary);
+  font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  min-height:100vh; padding:32px 20px 56px;
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{
+  color-scheme:dark;
+  --surface-1:#1a1a19; --plane:#0d0d0d;
+  --text-primary:#fff; --text-secondary:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10);
+  --series-1:#3987e5; --series-2:#d95926;
+}}
+:root[data-theme="dark"] .viz-root{
+  color-scheme:dark;
+  --surface-1:#1a1a19; --plane:#0d0d0d;
+  --text-primary:#fff; --text-secondary:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10);
+  --series-1:#3987e5; --series-2:#d95926;
+}
+.wrap{max-width:1080px;margin:0 auto}
+header{margin-bottom:28px}
+h1{font-size:23px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--text-secondary);font-size:14px;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin:22px 0 26px}
+.tile{background:var(--surface-1);border:1px solid var(--ring);border-radius:10px;padding:14px 16px}
+.tile .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:7px}
+.tile .val{font-size:27px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.tile .val small{font-size:14px;font-weight:500;color:var(--text-secondary);margin-left:2px;letter-spacing:0}
+.tile .note{font-size:12px;color:var(--text-secondary);margin-top:5px}
+.card{background:var(--surface-1);border:1px solid var(--ring);border-radius:10px;padding:20px 20px 12px;margin-bottom:22px}
+.card h2{font-size:15px;font-weight:600;margin:0 0 3px}
+.card .cap{font-size:12.5px;color:var(--text-secondary);margin:0 0 16px}
+.chart{position:relative;width:100%}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.gl{stroke:var(--grid);stroke-width:1;shape-rendering:crispEdges}
+.ax{stroke:var(--axis);stroke-width:1;shape-rendering:crispEdges}
+.tk{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.alab{fill:var(--text-secondary);font-size:11.5px}
+.tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;
+  background:var(--surface-1);border:1px solid var(--ring);border-radius:8px;
+  padding:8px 11px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.13);
+  white-space:nowrap;z-index:9;color:var(--text-primary)}
+.tip b{font-weight:600}
+.tip .r{display:flex;align-items:center;gap:7px;margin-top:3px;color:var(--text-secondary)}
+.tip .sw{width:9px;height:9px;border-radius:2px;flex:none}
+.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:2px 0 14px;font-size:12.5px;color:var(--text-secondary)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:2px;display:block}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:13px;color:var(--text-secondary);padding:7px 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:8px}
+th,td{text-align:right;padding:5px 9px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.foot{font-size:12.5px;color:var(--text-secondary);line-height:1.7}
+.foot code{background:var(--plane);padding:1px 5px;border-radius:4px;font-size:12px;border:1px solid var(--ring)}
+</style>
+<div class="viz-root"><div class="wrap">
+<header>
+  <h1>2026 北京通州副中心马拉松 — 爬升剖面</h1>
+  <p class="sub">2026 年 4 月 19 日 · 北京市 · 42.51 km · 净计时 3:54:18 · 平均配速 5:31 /km</p>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="lab">累计爬升</div><div class="val">104<small>m</small></div><div class="note">COROS 官方口径</div></div>
+  <div class="tile"><div class="lab">累计下降</div><div class="val">102<small>m</small></div><div class="note">净高差 +3 m</div></div>
+  <div class="tile"><div class="lab">海拔区间</div><div class="val">1–26<small>m</small></div><div class="note">极差 25 m</div></div>
+  <div class="tile"><div class="lab">爬升强度</div><div class="val">2.4<small>m/km</small></div><div class="note">典型平路城市赛道</div></div>
+</div>
+
+<div class="card">
+  <h2>海拔剖面</h2>
+  <p class="cap">FIT 原始逐点海拔（14,047 点，15 点滑动平均后按每 40 m 降采样为 1,032 点）</p>
+  <div class="chart" id="c1"><div class="tip" id="t1"></div></div>
+</div>
+
+<div class="card">
+  <h2>每公里爬升与下降</h2>
+  <p class="cap">COROS 官方分段数据，43 段（末段 0.51 km）。逐段加总 = 104 m / 102 m，与活动总计完全一致</p>
+  <div class="legend">
+    <span><i style="background:var(--series-1)"></i>爬升</span>
+    <span><i style="background:var(--series-2)"></i>下降</span>
+  </div>
+  <div class="chart" id="c2"><div class="tip" id="t2"></div></div>
+  <details>
+    <summary>表格视图（全部 43 段）</summary>
+    <table id="tbl"><thead><tr><th>公里</th><th>爬升 m</th><th>下降 m</th><th>净 m</th><th>配速</th></tr></thead><tbody></tbody></table>
+  </details>
+</div>
+
+<div class="card">
+  <h2>累计爬升口径对比</h2>
+  <p class="cap">GPS/气压海拔自带噪声，累加口径不同结果差异很大——下面是我用同一份 FIT 独立复算的结果</p>
+  <div class="chart" id="c3"><div class="tip" id="t3"></div></div>
+  <p class="foot" style="margin-top:14px">
+    原始逐点直接累加会把传感器抖动全部计入，虚高到 158 m。COROS 官方的 104 m
+    与我用 <code>61 点平滑</code> 得到的 112 m、<code>0.5 m 阈值法</code> 得到的 117 m 属同一量级，
+    可以相互印证；<b>对外引用请用官方的 104 m</b>。
+  </p>
+</div>
+</div></div>
+<script>const DATA={"profile":[[0.013,17.5],[0.054,18.0],[0.095,18.8],[0.137,19.13],[0.177,20.0],[0.2175,19.53],[0.259,19.0],[0.301,19.0],[0.343,19.0],[0.3835,19.07],[0.424,19.73],[0.4645,20.0],[0.505,19.47],[0.545,19.0],[0.586,18.87],[0.628,18.0],[0.6695,18.0],[0.7095,18.0],[0.7525,17.67],[0.793,17.0],[0.836,17.0],[0.8775,17.0],[0.919,17.0],[0.959,16.8],[1.001,16.0],[1.043,16.0],[1.084,16.0],[1.126,16.13],[1.167,16.93],[1.208,17.0],[1.251,17.0],[1.292,17.0],[1.333,16.27],[1.374,16.0],[1.417,16.0],[1.459,16.0],[1.501,16.0],[1.541,16.0],[1.5835,15.2],[1.6255,15.0],[1.6665,14.6],[1.7065,14.0],[1.7485,14.0],[1.7905,14.0],[1.8325,14.0],[1.8735,14.0],[1.9155,14.0],[1.9575,13.33],[1.9985,13.0],[2.0385,13.0],[2.081,13.0],[2.122,13.0],[2.1645,13.0],[2.207,13.0],[2.249,13.53],[2.289,14.0],[2.329,14.0],[2.37,13.27],[2.41,13.0],[2.452,13.0],[2.494,13.0],[2.5365,13.0],[2.5775,12.53],[2.6195,12.0],[2.6615,12.0],[2.702,11.8],[2.7445,11.0],[2.786,11.0],[2.829,11.0],[2.8715,11.0],[2.9125,11.0],[2.955,11.0],[2.996,10.33],[3.039,10.0],[3.081,10.0],[3.122,9.27],[3.164,9.0],[3.204,9.0],[3.244,9.0],[3.2865,9.0],[3.328,9.0],[3.368,9.0],[3.41,9.0],[3.4505,9.0],[3.491,8.2],[3.531,8.0],[3.5715,8.73],[3.614,8.07],[3.654,8.0],[3.696,8.0],[3.736,8.0],[3.777,8.0],[3.819,8.0],[3.859,8.0],[3.899,8.0],[3.941,8.8],[3.984,9.0],[4.0265,8.2],[4.069,8.07],[4.1115,8.93],[4.1515,9.0],[4.1925,8.53],[4.2325,8.0],[4.2745,8.0],[4.315,8.0],[4.3555,8.0],[4.398,8.0],[4.4395,8.0],[4.48,8.0],[4.523,8.0],[4.563,8.0],[4.6045,8.0],[4.647,8.0],[4.6895,8.0],[4.7315,8.07],[4.773,8.8],[4.813,9.0],[4.853,9.4],[4.895,9.87],[4.938,9.07],[4.98,9.0],[5.021,8.8],[5.064,8.0],[5.106,8.0],[5.147,8.0],[5.1885,8.0],[5.2305,8.53],[5.272,8.4],[5.312,8.0],[5.355,8.0],[5.395,8.67],[5.436,8.6],[5.476,7.8],[5.518,7.4],[5.559,8.0],[5.601,7.4],[5.643,7.0],[5.684,7.0],[5.725,7.0],[5.767,7.0],[5.8075,7.0],[5.8495,7.0],[5.8925,7.0],[5.9345,7.33],[5.9765,8.0],[6.017,7.47],[6.0585,7.0],[6.0995,7.0],[6.1405,7.0],[6.1815,7.0],[6.2225,7.0],[6.2635,7.07],[6.304,7.87],[6.345,8.0],[6.388,8.0],[6.43,8.67],[6.472,9.0],[6.514,8.47],[6.556,8.0],[6.598,8.0],[6.639,7.4],[6.681,7.0],[6.723,7.0],[6.765,7.0],[6.807,7.0],[6.848,6.4],[6.889,6.0],[6.931,6.0],[6.972,6.73],[7.014,7.0],[7.055,7.0],[7.096,7.0],[7.1385,7.0],[7.1795,7.0],[7.2205,7.0],[7.261,7.0],[7.304,7.0],[7.345,7.0],[7.385,7.0],[7.426,7.0],[7.467,7.0],[7.507,7.0],[7.547,7.0],[7.589,7.0],[7.6305,7.0],[7.6735,7.0],[7.715,7.13],[7.7555,7.87],[7.799,8.0],[7.8415,8.0],[7.882,7.87],[7.922,7.07],[7.965,7.0],[8.008,7.0],[8.051,6.67],[8.092,6.0],[8.134,6.0],[8.176,6.0],[8.218,6.0],[8.259,6.0],[8.3,6.0],[8.341,6.0],[8.382,6.0],[8.423,6.27],[8.463,7.0],[8.503,7.53],[8.545,8.0],[8.586,8.0],[8.627,8.0],[8.67,8.0],[8.711,8.0],[8.7515,8.0],[8.7935,8.2],[8.8335,9.0],[8.876,9.87],[8.918,10.67],[8.96,11.47],[9.001,12.27],[9.042,13.07],[9.083,13.87],[9.125,14.33],[9.167,15.13],[9.209,15.93],[9.25,16.73],[9.29,17.53],[9.331,18.0],[9.372,18.13],[9.413,18.93],[9.453,19.0],[9.494,19.0],[9.535,19.33],[9.575,20.0],[9.616,20.0],[9.656,20.07],[9.696,20.87],[9.736,21.0],[9.777,21.47],[9.818,22.0],[9.859,22.0],[9.901,22.0],[9.942,22.0],[9.984,22.0],[10.026,21.47],[10.068,21.0],[10.11,21.0],[10.1525,21.0],[10.193,21.0],[10.234,21.0],[10.277,21.0],[10.319,21.0],[10.3595,21.0],[10.4,21.0],[10.442,20.27],[10.4825,19.53],[10.523,18.47],[10.566,18.0],[10.609,17.53],[10.651,16.73],[10.693,15.6],[10.735,14.87],[10.778,13.93],[10.819,12.8],[10.8615,12.0],[10.903,12.0],[10.944,12.0],[10.9865,12.0],[11.0285,12.0],[11.0705,12.0],[11.1125,12.0],[11.1545,11.67],[11.1955,11.0],[11.237,11.07],[11.2785,11.0],[11.32,11.27],[11.36,12.0],[11.402,12.0],[11.442,12.0],[11.484,12.0],[11.525,12.0],[11.566,12.0],[11.607,12.0],[11.649,11.8],[11.691,11.0],[11.732,11.0],[11.772,11.0],[11.813,11.0],[11.855,11.0],[11.896,11.0],[11.9385,11.0],[11.979,11.0],[12.02,11.0],[12.061,11.0],[12.104,11.0],[12.146,11.0],[12.1865,11.0],[12.2275,11.0],[12.268,11.0],[12.309,11.0],[12.3505,11.0],[12.3905,11.0],[12.431,11.0],[12.474,11.0],[12.514,11.27],[12.5565,12.0],[12.5995,12.0],[12.6415,12.0],[12.684,12.73],[12.727,13.0],[12.769,13.0],[12.812,12.6],[12.855,11.8],[12.898,11.0],[12.939,10.07],[12.981,9.07],[13.022,8.53],[13.062,8.0],[13.1035,7.47],[13.144,7.0],[13.186,7.0],[13.229,7.0],[13.271,7.0],[13.311,6.4],[13.351,6.13],[13.391,6.93],[13.4335,7.0],[13.4755,7.0],[13.5165,7.0],[13.558,7.0],[13.5995,6.4],[13.6415,6.0],[13.6825,5.8],[13.725,5.0],[13.7665,5.0],[13.809,5.0],[13.8515,5.0],[13.8925,5.0],[13.933,5.0],[13.9745,5.0],[14.0165,5.0],[14.0575,5.47],[14.098,6.0],[14.138,6.0],[14.179,6.0],[14.221,6.0],[14.262,6.53],[14.303,7.0],[14.3445,7.0],[14.386,7.73],[14.426,8.0],[14.4685,8.4],[14.51,9.0],[14.551,9.4],[14.592,10.0],[14.632,10.67],[14.672,11.0],[14.7145,10.4],[14.7555,10.0],[14.7955,10.0],[14.838,10.8],[14.88,11.0],[14.9205,11.0],[14.9635,11.0],[15.006,11.0],[15.046,11.0],[15.086,11.13],[15.128,12.0],[15.171,12.0],[15.2135,12.0],[15.2555,12.0],[15.2955,12.2],[15.3365,13.0],[15.377,13.13],[15.417,13.93],[15.457,14.0],[15.497,14.0],[15.5395,14.0],[15.582,13.87],[15.622,13.07],[15.663,13.0],[15.7035,13.0],[15.7435,13.0],[15.786,13.0],[15.826,13.0],[15.867,13.0],[15.91,13.0],[15.95,13.0],[15.99,13.0],[16.031,13.0],[16.071,13.0],[16.111,13.0],[16.152,13.0],[16.1945,13.73],[16.2355,14.0],[16.278,14.0],[16.318,14.0],[16.358,14.33],[16.398,15.0],[16.438,15.0],[16.4795,15.0],[16.52,15.0],[16.561,15.0],[16.601,15.0],[16.641,15.6],[16.684,16.0],[16.724,16.27],[16.764,17.0],[16.806,17.0],[16.847,17.33],[16.888,18.0],[16.928,18.0],[16.97,18.0],[17.012,18.0],[17.055,18.0],[17.095,18.0],[17.1355,18.0],[17.1755,18.0],[17.218,18.0],[17.261,18.6],[17.301,20.0],[17.343,20.13],[17.384,21.0],[17.426,21.93],[17.466,23.0],[17.507,23.0],[17.549,24.0],[17.592,24.53],[17.632,25.0],[17.673,25.0],[17.714,25.0],[17.756,25.73],[17.797,26.0],[17.839,26.0],[17.879,26.0],[17.92,26.0],[17.962,26.0],[18.004,26.0],[18.046,26.0],[18.088,26.0],[18.129,26.0],[18.17,25.67],[18.211,24.93],[18.252,24.07],[18.292,23.13],[18.332,23.0],[18.372,23.0],[18.414,22.27],[18.4555,22.0],[18.4985,22.0],[18.5405,21.27],[18.5805,21.0],[18.6215,21.0],[18.6625,21.0],[18.703,21.0],[18.7445,20.93],[18.7845,20.13],[18.8275,20.07],[18.8685,20.4],[18.911,20.0],[18.953,19.27],[18.995,18.8],[19.035,18.07],[19.075,17.33],[19.115,16.6],[19.156,15.8],[19.197,15.0],[19.238,14.2],[19.278,14.0],[19.319,13.27],[19.3615,13.0],[19.4015,13.0],[19.444,13.33],[19.485,14.0],[19.525,14.0],[19.566,14.0],[19.607,14.0],[19.647,14.0],[19.688,13.93],[19.728,13.13],[19.769,13.0],[19.809,13.0],[19.851,13.0],[19.891,13.0],[19.934,13.73],[19.974,14.0],[20.015,14.0],[20.0575,14.0],[20.1,14.0],[20.14,14.0],[20.182,14.0],[20.224,15.0],[20.266,14.0],[20.306,14.0],[20.3485,14.6],[20.391,15.0],[20.431,15.0],[20.472,15.13],[20.5125,15.87],[20.5545,15.73],[20.5965,15.0],[20.64,15.0],[20.681,15.0],[20.7215,15.2],[20.763,16.0],[20.8045,16.0],[20.847,16.0],[20.8895,16.0],[20.932,16.0],[20.9735,15.4],[21.0165,15.0],[21.057,15.0],[21.1,15.0],[21.142,15.0],[21.183,15.0],[21.225,15.0],[21.268,15.0],[21.309,15.67],[21.349,16.0],[21.39,16.0],[21.431,16.73],[21.471,17.0],[21.512,17.0],[21.553,17.47],[21.595,18.0],[21.635,18.0],[21.678,18.0],[21.72,18.0],[21.762,17.6],[21.804,17.0],[21.846,16.67],[21.886,16.0],[21.926,16.0],[21.968,16.0],[22.009,16.0],[22.0515,16.0],[22.092,16.07],[22.1325,16.0],[22.1735,16.0],[22.215,16.0],[22.2555,16.0],[22.2965,16.0],[22.3375,16.0],[22.378,16.0],[22.419,16.0],[22.4595,16.0],[22.5015,16.0],[22.5425,16.0],[22.5825,16.0],[22.624,16.47],[22.664,17.0],[22.705,17.4],[22.745,17.0],[22.788,17.53],[22.828,18.0],[22.8705,18.0],[22.9105,18.0],[22.9505,18.0],[22.991,18.0],[23.033,18.0],[23.074,18.0],[23.115,18.4],[23.155,19.0],[23.197,19.0],[23.238,19.0],[23.2795,19.0],[23.321,19.0],[23.362,19.87],[23.403,20.0],[23.444,19.13],[23.485,19.0],[23.526,19.0],[23.567,19.0],[23.608,19.0],[23.65,19.0],[23.692,19.0],[23.732,18.8],[23.773,18.47],[23.814,19.0],[23.856,19.0],[23.8985,19.0],[23.941,19.0],[23.984,19.47],[24.024,20.27],[24.066,21.0],[24.1065,21.0],[24.149,20.87],[24.192,20.07],[24.2345,19.53],[24.277,19.0],[24.317,18.2],[24.3595,18.0],[24.3995,17.53],[24.442,17.0],[24.4845,17.0],[24.527,17.0],[24.567,16.47],[24.609,16.0],[24.651,16.0],[24.6925,16.2],[24.734,17.0],[24.7765,17.27],[24.819,18.0],[24.8605,18.0],[24.903,18.0],[24.944,17.4],[24.9865,17.0],[25.028,17.0],[25.0695,17.6],[25.11,17.93],[25.1515,17.07],[25.194,17.0],[25.235,17.0],[25.275,17.0],[25.316,17.0],[25.358,17.0],[25.4,17.0],[25.442,16.47],[25.482,16.0],[25.523,16.0],[25.564,15.27],[25.604,15.0],[25.6445,15.8],[25.687,15.73],[25.729,15.2],[25.771,15.67],[25.8125,15.0],[25.854,15.0],[25.894,15.0],[25.936,14.27],[25.978,14.0],[26.02,14.0],[26.063,14.0],[26.104,14.0],[26.146,14.0],[26.187,14.0],[26.228,14.0],[26.268,14.0],[26.309,14.07],[26.35,14.4],[26.391,14.53],[26.432,15.0],[26.474,15.0],[26.5145,14.33],[26.5555,13.87],[26.596,12.67],[26.636,12.0],[26.678,11.67],[26.721,11.0],[26.762,11.0],[26.802,10.4],[26.842,10.0],[26.8845,10.0],[26.926,9.73],[26.967,9.2],[27.0085,9.6],[27.05,9.0],[27.091,9.0],[27.133,8.27],[27.175,8.0],[27.217,8.0],[27.258,8.0],[27.2995,8.4],[27.3425,8.13],[27.384,9.0],[27.424,8.87],[27.464,8.0],[27.505,8.6],[27.545,9.0],[27.587,9.0],[27.628,9.0],[27.67,9.0],[27.711,8.6],[27.751,6.87],[27.791,6.0],[27.831,5.07],[27.871,5.0],[27.911,5.0],[27.952,5.0],[27.993,5.0],[28.035,4.33],[28.077,4.0],[28.117,4.0],[28.157,3.33],[28.197,3.0],[28.237,3.0],[28.278,3.0],[28.318,3.0],[28.36,3.0],[28.402,3.0],[28.442,2.8],[28.483,2.0],[28.524,2.0],[28.565,2.0],[28.607,2.0],[28.647,2.0],[28.689,1.47],[28.73,1.0],[28.772,1.0],[28.812,1.0],[28.854,1.0],[28.894,1.0],[28.935,1.0],[28.975,1.0],[29.017,1.0],[29.057,1.0],[29.097,1.0],[29.14,1.0],[29.18,1.0],[29.221,1.0],[29.263,1.0],[29.305,1.4],[29.346,1.0],[29.387,1.07],[29.429,2.0],[29.47,2.27],[29.51,3.0],[29.55,3.0],[29.591,3.0],[29.633,3.0],[29.6745,3.13],[29.715,4.0],[29.757,4.0],[29.797,4.67],[29.838,4.13],[29.879,4.0],[29.919,4.0],[29.961,4.0],[30.002,4.13],[30.043,5.0],[30.086,6.0],[30.128,6.13],[30.168,7.47],[30.21,9.07],[30.2505,10.13],[30.293,11.0],[30.335,11.0],[30.375,12.0],[30.415,12.2],[30.455,13.0],[30.4955,15.0],[30.537,16.0],[30.579,16.0],[30.62,16.73],[30.662,17.73],[30.704,18.0],[30.744,18.0],[30.786,18.0],[30.826,18.0],[30.868,18.0],[30.91,18.0],[30.951,18.0],[30.9925,18.0],[31.0325,18.0],[31.073,18.0],[31.113,18.0],[31.153,18.0],[31.194,18.0],[31.234,18.0],[31.274,18.0],[31.315,17.07],[31.3565,17.0],[31.397,17.0],[31.438,17.73],[31.48,17.4],[31.5215,17.0],[31.5615,17.93],[31.604,17.13],[31.644,17.0],[31.684,17.0],[31.7255,17.0],[31.766,17.0],[31.8065,17.0],[31.847,17.0],[31.8885,17.0],[31.93,17.87],[31.97,18.0],[32.01,18.0],[32.0515,18.0],[32.093,17.4],[32.134,17.0],[32.174,17.0],[32.216,17.0],[32.257,17.0],[32.297,17.0],[32.3375,17.0],[32.38,17.0],[32.42,17.0],[32.462,16.13],[32.503,15.47],[32.543,15.0],[32.584,14.0],[32.624,14.0],[32.666,13.4],[32.707,13.0],[32.7485,12.87],[32.7885,12.0],[32.829,12.0],[32.871,12.0],[32.912,12.6],[32.952,13.0],[32.9925,13.0],[33.0335,13.93],[33.074,14.0],[33.116,14.93],[33.156,15.2],[33.197,16.0],[33.238,15.33],[33.279,13.93],[33.319,13.0],[33.361,13.0],[33.402,13.0],[33.442,13.0],[33.483,13.0],[33.523,13.0],[33.563,13.0],[33.604,13.0],[33.6465,13.0],[33.689,13.0],[33.729,13.0],[33.771,13.0],[33.812,13.0],[33.852,13.0],[33.8925,13.0],[33.933,13.0],[33.974,13.0],[34.015,13.0],[34.057,13.0],[34.098,13.0],[34.14,13.73],[34.18,14.0],[34.222,13.07],[34.263,13.0],[34.303,13.0],[34.345,13.0],[34.386,13.0],[34.428,12.87],[34.468,12.0],[34.51,12.0],[34.552,12.0],[34.5925,12.0],[34.635,12.0],[34.675,12.0],[34.716,12.0],[34.756,12.0],[34.797,12.0],[34.837,12.67],[34.877,13.0],[34.918,13.0],[34.96,13.0],[35.001,13.0],[35.043,13.0],[35.085,12.87],[35.127,12.0],[35.168,12.87],[35.2095,13.0],[35.25,13.0],[35.2905,13.0],[35.3305,13.0],[35.371,12.0],[35.4125,13.0],[35.453,13.0],[35.493,13.0],[35.5345,12.0],[35.575,12.8],[35.616,13.0],[35.658,12.73],[35.7,12.0],[35.742,12.0],[35.782,12.6],[35.823,13.0],[35.8645,13.0],[35.907,13.0],[35.947,13.0],[35.989,13.0],[36.031,12.2],[36.071,12.0],[36.111,12.0],[36.1525,12.0],[36.194,12.0],[36.235,12.07],[36.275,12.47],[36.3165,13.0],[36.359,13.0],[36.4005,13.0],[36.441,13.47],[36.4825,14.0],[36.524,14.0],[36.5655,14.0],[36.607,14.0],[36.647,14.73],[36.689,15.0],[36.73,15.0],[36.772,15.07],[36.812,16.0],[36.854,16.0],[36.895,16.0],[36.9365,16.0],[36.977,16.8],[37.019,17.8],[37.059,17.67],[37.1005,17.73],[37.141,18.0],[37.183,18.0],[37.223,18.0],[37.2635,18.0],[37.306,17.0],[37.3475,17.0],[37.388,17.2],[37.43,18.0],[37.4715,18.0],[37.512,18.0],[37.554,18.07],[37.594,18.0],[37.634,19.0],[37.6745,19.0],[37.7155,19.0],[37.756,19.47],[37.797,20.0],[37.837,20.67],[37.8775,19.8],[37.919,18.4],[37.959,17.8],[38.0,17.0],[38.042,17.0],[38.082,17.0],[38.122,17.0],[38.164,16.87],[38.205,16.0],[38.247,16.0],[38.287,16.0],[38.3285,16.0],[38.3705,16.67],[38.412,17.0],[38.453,17.0],[38.493,17.0],[38.5345,17.0],[38.575,17.0],[38.6155,17.0],[38.657,17.0],[38.697,17.0],[38.739,17.0],[38.7805,17.0],[38.821,17.0],[38.863,17.0],[38.904,17.0],[38.9455,17.6],[38.9875,17.07],[39.0295,17.4],[39.07,18.0],[39.1105,17.67],[39.1525,17.0],[39.194,17.0],[39.234,17.0],[39.275,17.0],[39.315,17.0],[39.357,17.0],[39.399,17.13],[39.44,17.93],[39.481,17.0],[39.521,17.0],[39.561,17.0],[39.602,17.0],[39.6425,17.0],[39.684,17.0],[39.726,16.0],[39.768,16.0],[39.81,16.0],[39.852,16.0],[39.8925,16.53],[39.9345,17.0],[39.9765,18.0],[40.017,18.0],[40.0575,18.0],[40.099,18.07],[40.14,19.0],[40.182,19.47],[40.223,20.0],[40.264,20.27],[40.304,21.0],[40.344,21.6],[40.3845,21.87],[40.4255,22.0],[40.467,22.0],[40.5085,21.93],[40.55,20.93],[40.591,20.0],[40.632,19.07],[40.674,18.4],[40.715,18.0],[40.755,17.2],[40.796,16.93],[40.837,16.0],[40.878,16.0],[40.918,15.47],[40.96,15.27],[41.0005,16.0],[41.041,16.27],[41.083,17.0],[41.125,17.0],[41.165,17.0],[41.207,17.0],[41.248,17.0],[41.289,17.13],[41.329,18.0],[41.369,18.0],[41.409,18.93],[41.45,19.0],[41.49,19.0],[41.532,19.0],[41.573,19.0],[41.614,19.0],[41.654,19.2],[41.694,20.0],[41.735,20.0],[41.775,20.67],[41.816,21.0],[41.856,21.0],[41.896,21.0],[41.938,21.0],[41.978,21.0],[42.019,21.0],[42.059,21.0],[42.1,21.8],[42.141,22.0],[42.181,22.0],[42.221,21.27],[42.262,21.0],[42.303,21.0],[42.344,21.0],[42.387,21.0],[42.4285,21.0],[42.471,20.4],[42.511,20.0]],"km":[{"km":1,"gain":2,"loss":4,"pace":328},{"km":2,"gain":0,"loss":3,"pace":288},{"km":3,"gain":0,"loss":2,"pace":294},{"km":4,"gain":0,"loss":3,"pace":298},{"km":5,"gain":3,"loss":1,"pace":293},{"km":6,"gain":0,"loss":2,"pace":286},{"km":7,"gain":0,"loss":1,"pace":290},{"km":8,"gain":2,"loss":1,"pace":287},{"km":9,"gain":7,"loss":2,"pace":292},{"km":10,"gain":9,"loss":0,"pace":293},{"km":11,"gain":0,"loss":10,"pace":280},{"km":12,"gain":0,"loss":1,"pace":288},{"km":13,"gain":2,"loss":4,"pace":290},{"km":14,"gain":0,"loss":4,"pace":295},{"km":15,"gain":6,"loss":1,"pace":301},{"km":16,"gain":5,"loss":1,"pace":302},{"km":17,"gain":4,"loss":1,"pace":303},{"km":18,"gain":8,"loss":0,"pace":321},{"km":19,"gain":0,"loss":6,"pace":284},{"km":20,"gain":0,"loss":6,"pace":295},{"km":21,"gain":3,"loss":1,"pace":336},{"km":22,"gain":3,"loss":2,"pace":289},{"km":23,"gain":2,"loss":0,"pace":300},{"km":24,"gain":2,"loss":1,"pace":310},{"km":25,"gain":3,"loss":5,"pace":306},{"km":26,"gain":0,"loss":2,"pace":329},{"km":27,"gain":0,"loss":5,"pace":318},{"km":28,"gain":0,"loss":4,"pace":339},{"km":29,"gain":0,"loss":4,"pace":332},{"km":30,"gain":2,"loss":0,"pace":346},{"km":31,"gain":15,"loss":1,"pace":504},{"km":32,"gain":0,"loss":1,"pace":352},{"km":33,"gain":0,"loss":5,"pace":398},{"km":34,"gain":4,"loss":3,"pace":351},{"km":35,"gain":0,"loss":1,"pace":350},{"km":36,"gain":0,"loss":0,"pace":514},{"km":37,"gain":6,"loss":0,"pace":363},{"km":38,"gain":5,"loss":5,"pace":444},{"km":39,"gain":0,"loss":1,"pace":371},{"km":40,"gain":0,"loss":0,"pace":374},{"km":41,"gain":6,"loss":7,"pace":405},{"km":42,"gain":5,"loss":0,"pace":349},{"km":43,"gain":0,"loss":1,"pace":326,"partial":true}],"meta":{"date":"2026-04-19","loc":"北京市","dist":42.51,"time":"3:54:18","pace":"5:31","gainOfficial":104,"lossOfficial":102,"altMin":1,"altMax":26,"altStart":17,"altEnd":20,"avgHr":160,"cal":3755,"load":678,"recalc":{"raw":158,"w61":112,"thr05":117,"segsum":104}}};</script>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const fmtPace=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+
+/* ---------- 1. 海拔剖面 ---------- */
+(function(){
+  const box=document.getElementById('c1'), tip=document.getElementById('t1');
+  const W=1000,H=290,M={t:16,r:16,b:38,l:46};
+  const pw=W-M.l-M.r, ph=H-M.t-M.b;
+  const P=DATA.profile, xmax=42.511;
+  const y0=0, y1=30;
+  const X=v=>M.l+v/xmax*pw, Y=v=>M.t+ph-(v-y0)/(y1-y0)*ph;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'全程海拔剖面图，海拔 1 至 26 米'});
+
+  for(let v=y0;v<=y1;v+=10){
+    svg.appendChild(el('line',{class:'gl',x1:M.l,x2:M.l+pw,y1:Y(v),y2:Y(v)}));
+    const t=el('text',{class:'tk',x:M.l-9,y:Y(v)+4,'text-anchor':'end'});t.textContent=v;svg.appendChild(t);
+  }
+  const yl=el('text',{class:'alab',x:M.l-9,y:M.t-4,'text-anchor':'end'});yl.textContent='m';svg.appendChild(yl);
+
+  let dl='',da='';
+  P.forEach((p,i)=>{dl+=(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);});
+  da='M'+X(P[0][0]).toFixed(1)+' '+Y(y0)+'L'+dl.slice(1)+'L'+X(P[P.length-1][0]).toFixed(1)+' '+Y(y0)+'Z';
+  svg.appendChild(el('path',{d:da,fill:'var(--series-1)','fill-opacity':.10,stroke:'none'}));
+  svg.appendChild(el('path',{d:dl,fill:'none',stroke:'var(--series-1)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+
+  svg.appendChild(el('line',{class:'ax',x1:M.l,x2:M.l+pw,y1:Y(y0),y2:Y(y0)}));
+  for(let k=0;k<=40;k+=5){
+    const t=el('text',{class:'tk',x:X(k),y:Y(y0)+19,'text-anchor':'middle'});t.textContent=k;svg.appendChild(t);
+  }
+  const xl=el('text',{class:'alab',x:M.l+pw,y:Y(y0)+34,'text-anchor':'end'});xl.textContent='距离 (km)';svg.appendChild(xl);
+
+  // 极值直接标注
+  let lo=P[0],hi=P[0];
+  P.forEach(p=>{if(p[1]<lo[1])lo=p;if(p[1]>hi[1])hi=p;});
+  [[hi,'最高 '+hi[1].toFixed(0)+' m',-11],[lo,'最低 '+lo[1].toFixed(0)+' m',20]].forEach(([p,txt,dy])=>{
+    svg.appendChild(el('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:'var(--series-1)',stroke:'var(--surface-1)','stroke-width':2}));
+    const t=el('text',{class:'alab',x:X(p[0]),y:Y(p[1])+dy,'text-anchor':X(p[0])>W-140?'end':'middle'});
+    t.textContent=txt;svg.appendChild(t);
+  });
+
+  const cross=el('line',{class:'ax',x1:0,x2:0,y1:M.t,y2:M.t+ph,opacity:0,stroke:'var(--muted)'});
+  const dot=el('circle',{r:4.5,fill:'var(--series-1)',stroke:'var(--surface-1)','stroke-width':2,opacity:0});
+  svg.appendChild(cross);svg.appendChild(dot);
+  const hit=el('rect',{x:M.l,y:M.t,width:pw,height:ph,fill:'transparent'});
+  svg.appendChild(hit);
+  box.appendChild(svg);
+
+  function move(ev){
+    const r=svg.getBoundingClientRect(), sx=(ev.clientX-r.left)/r.width*W;
+    const km=Math.max(0,Math.min(xmax,(sx-M.l)/pw*xmax));
+    let best=P[0],bd=1e9;
+    for(const p of P){const d=Math.abs(p[0]-km);if(d<bd){bd=d;best=p;}}
+    cross.setAttribute('x1',X(best[0]));cross.setAttribute('x2',X(best[0]));cross.setAttribute('opacity',.45);
+    dot.setAttribute('cx',X(best[0]));dot.setAttribute('cy',Y(best[1]));dot.setAttribute('opacity',1);
+    tip.innerHTML='<b>'+best[0].toFixed(2)+' km</b><div class="r"><i class="sw" style="background:var(--series-1)"></i>海拔 '+best[1].toFixed(1)+' m</div>';
+    tip.style.opacity=1;
+    const px=X(best[0])/W*r.width, py=Y(best[1])/H*r.height;
+    tip.style.left=Math.min(Math.max(px-tip.offsetWidth/2,0),r.width-tip.offsetWidth)+'px';
+    tip.style.top=Math.max(py-tip.offsetHeight-12,0)+'px';
+  }
+  svg.addEventListener('pointermove',move);
+  svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;cross.setAttribute('opacity',0);dot.setAttribute('opacity',0);});
+})();
+
+/* ---------- 2. 每公里爬升/下降 ---------- */
+(function(){
+  const box=document.getElementById('c2'), tip=document.getElementById('t2');
+  const K=DATA.km, n=K.length;
+  const W=1000,H=300,M={t:20,r:16,b:40,l:46};
+  const pw=W-M.l-M.r, ph=H-M.t-M.b;
+  const mx=16, band=pw/n, bw=Math.min(24,band-2-2);
+  const mid=M.t+ph/2, half=ph/2;
+  const Yg=v=>mid-v/mx*half, Yl=v=>mid+v/mx*half;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'每公里爬升与下降柱状图'});
+
+  [10,mx].forEach(v=>{
+    svg.appendChild(el('line',{class:'gl',x1:M.l,x2:M.l+pw,y1:Yg(v),y2:Yg(v)}));
+    svg.appendChild(el('line',{class:'gl',x1:M.l,x2:M.l+pw,y1:Yl(v),y2:Yl(v)}));
+    [[Yg(v),v],[Yl(v),v]].forEach(([y,val])=>{
+      const t=el('text',{class:'tk',x:M.l-9,y:y+4,'text-anchor':'end'});t.textContent=val;svg.appendChild(t);
+    });
+  });
+  const yl=el('text',{class:'alab',x:M.l-9,y:M.t-6,'text-anchor':'end'});yl.textContent='m';svg.appendChild(yl);
+
+  K.forEach((k,i)=>{
+    const cx=M.l+band*i+band/2, x=cx-bw/2;
+    if(k.gain>0){const h=Math.max(1.5,k.gain/mx*half-1);
+      svg.appendChild(el('rect',{x,y:mid-1-h,width:bw,height:h,rx:3,fill:'var(--series-1)'}));}
+    if(k.loss>0){const h=Math.max(1.5,k.loss/mx*half-1);
+      svg.appendChild(el('rect',{x,y:mid+1,width:bw,height:h,rx:3,fill:'var(--series-2)'}));}
+  });
+  svg.appendChild(el('line',{class:'ax',x1:M.l,x2:M.l+pw,y1:mid,y2:mid}));
+
+  for(let i=0;i<n;i+=5){
+    const cx=M.l+band*i+band/2;
+    const t=el('text',{class:'tk',x:cx,y:M.t+ph+22,'text-anchor':'middle'});t.textContent=i+1;svg.appendChild(t);
+  }
+  const xl=el('text',{class:'alab',x:M.l+pw,y:M.t+ph+36,'text-anchor':'end'});xl.textContent='第 N 公里';svg.appendChild(xl);
+
+  // 标注最大爬升段
+  const mxk=K.reduce((a,b)=>b.gain>a.gain?b:a);
+  const mi=K.indexOf(mxk), mcx=M.l+band*mi+band/2;
+  const t=el('text',{class:'alab',x:mcx,y:Yg(mxk.gain)-9,'text-anchor':'middle'});
+  t.textContent='第 '+mxk.km+' km +'+mxk.gain+' m';svg.appendChild(t);
+
+  const hl=el('rect',{y:M.t,height:ph,fill:'var(--muted)','fill-opacity':.07,opacity:0,width:band});
+  svg.appendChild(hl);
+  const hit=el('rect',{x:M.l,y:M.t,width:pw,height:ph,fill:'transparent'});svg.appendChild(hit);
+  box.appendChild(svg);
+
+  svg.addEventListener('pointermove',ev=>{
+    const r=svg.getBoundingClientRect(), sx=(ev.clientX-r.left)/r.width*W;
+    let i=Math.floor((sx-M.l)/band); if(i<0)i=0; if(i>n-1)i=n-1;
+    const k=K[i], cx=M.l+band*i+band/2;
+    hl.setAttribute('x',M.l+band*i);hl.setAttribute('opacity',1);
+    tip.innerHTML='<b>第 '+k.km+' km'+(k.partial?' (0.51 km)':'')+'</b>'+
+      '<div class="r"><i class="sw" style="background:var(--series-1)"></i>爬升 '+k.gain+' m</div>'+
+      '<div class="r"><i class="sw" style="background:var(--series-2)"></i>下降 '+k.loss+' m</div>'+
+      '<div class="r">配速 '+fmtPace(k.pace)+' /km</div>';
+    tip.style.opacity=1;
+    const px=cx/W*r.width;
+    tip.style.left=Math.min(Math.max(px-tip.offsetWidth/2,0),r.width-tip.offsetWidth)+'px';
+    tip.style.top=Math.max(M.t/H*r.height-6,0)+'px';
+  });
+  svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;hl.setAttribute('opacity',0);});
+
+  const tb=document.querySelector('#tbl tbody');
+  K.forEach(k=>{const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+k.km+(k.partial?' <span style="color:var(--muted)">(0.51)</span>':'')+
+      '</td><td>'+k.gain+'</td><td>'+k.loss+'</td><td>'+(k.gain-k.loss>0?'+':'')+(k.gain-k.loss)+'</td><td>'+fmtPace(k.pace)+'</td>';
+    tb.appendChild(tr);});
+})();
+
+/* ---------- 3. 口径对比 ---------- */
+(function(){
+  const box=document.getElementById('c3'), tip=document.getElementById('t3');
+  const R=DATA.meta.recalc;
+  const rows=[
+    {n:'原始逐点累加',v:R.raw,d:'含传感器噪声，虚高',hi:0},
+    {n:'0.5 m 阈值法',v:R.thr05,d:'平滑后按 0.5 m 台阶计',hi:0},
+    {n:'61 点平滑累加',v:R.w61,d:'约 60 秒窗口',hi:0},
+    {n:'COROS 官方',v:DATA.meta.gainOfficial,d:'活动总计，与分段加总一致',hi:1}
+  ];
+  const W=1000,H=210,M={t:12,r:120,b:36,l:132};
+  const pw=W-M.l-M.r, ph=H-M.t-M.b;
+  const mx=180, band=ph/rows.length, bh=Math.min(24,band-12);
+  const X=v=>M.l+v/mx*pw;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'累计爬升不同计算口径对比'});
+  for(let v=0;v<=mx;v+=60){
+    svg.appendChild(el('line',{class:'gl',x1:X(v),x2:X(v),y1:M.t,y2:M.t+ph}));
+    const t=el('text',{class:'tk',x:X(v),y:M.t+ph+20,'text-anchor':'middle'});t.textContent=v;svg.appendChild(t);
+  }
+  const xl=el('text',{class:'alab',x:M.l+pw,y:M.t+ph+34,'text-anchor':'end'});xl.textContent='累计爬升 (m)';svg.appendChild(xl);
+
+  rows.forEach((r,i)=>{
+    const cy=M.t+band*i+band/2;
+    const g=el('g',{});
+    g.appendChild(el('rect',{x:M.l,y:cy-bh/2,width:X(r.v)-M.l,height:bh,rx:3,
+      fill:r.hi?'var(--series-1)':'var(--muted)','fill-opacity':r.hi?1:.42}));
+    const lb=el('text',{class:'alab',x:M.l-11,y:cy+4,'text-anchor':'end'});
+    lb.textContent=r.n; if(r.hi)lb.setAttribute('style','fill:var(--text-primary);font-weight:600');
+    g.appendChild(lb);
+    const vt=el('text',{class:'alab',x:X(r.v)+9,y:cy+4});
+    vt.textContent=r.v+' m'; if(r.hi)vt.setAttribute('style','fill:var(--text-primary);font-weight:600');
+    g.appendChild(vt);
+    const hz=el('rect',{x:M.l,y:cy-band/2,width:pw,height:band,fill:'transparent'});
+    hz.addEventListener('pointerenter',()=>{
+      tip.innerHTML='<b>'+r.n+' — '+r.v+' m</b><div class="r">'+r.d+'</div>';
+      tip.style.opacity=1;
+      const rc=svg.getBoundingClientRect();
+      tip.style.left=Math.min(M.l/W*rc.width,rc.width-tip.offsetWidth)+'px';
+      tip.style.top=Math.max((cy-band/2)/H*rc.height-tip.offsetHeight-4,0)+'px';
+    });
+    g.appendChild(hz); svg.appendChild(g);
+  });
+  svg.appendChild(el('line',{class:'ax',x1:M.l,x2:M.l,y1:M.t,y2:M.t+ph}));
+  box.appendChild(svg);
+  svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;});
+})();
+</script>
