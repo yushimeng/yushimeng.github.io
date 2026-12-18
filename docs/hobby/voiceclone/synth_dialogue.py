@@ -8,7 +8,8 @@
 合成方式与 voiceclone/say.py 相同 (逐句估算时长 -> sample -> 拼接), 另外做了:
   - 句首/句尾静音裁剪, 换人说话时停顿稍长
   - 每句合成后用 mlx_whisper 回识别做逐字比对, 并从波形上检查停顿位置和句首起头; 不合格就换 seed 重试, 取最好的一次
-  - 断点续跑: 已合格的句子缓存在 <输出.wav>.parts/ 里, 重跑时直接复用
+  - 断点续跑: 已合格的句子缓存在 <输出.wav>.parts/ 里, 重跑时直接复用; 不合格的句子每次重跑默认重新合成一次
+    (设 RETRY_FAILED=0 则沿用上次的结果, 不再重试)
 """
 import difflib
 import glob
@@ -40,6 +41,9 @@ TURN_GAP_SEC = 0.55                                   # 换人说话时的停顿
 SEEDS = [42, 7, 2024, 99, 1234, 88, 314, 56]
 # 一个候选只要不缺实词、没有词内停顿就算合格; 但先试满 PERFECT_TRIES 个 seed, 看能不能找到一个连语气词都不缺的
 PERFECT_TRIES = int(os.environ.get("PERFECT_TRIES", "3"))
+MAX_TRIES = int(os.environ.get("MAX_TRIES", "1"))       # 每句最多合成几次 (默认 1 次: 合成很慢, 不合格也不重试)
+RETRY_FAILED = os.environ.get("RETRY_FAILED", "1") != "0"   # 重跑时是否重新合成之前不合格的句子 (设为 0 则直接沿用上次的结果)
+RECHECK = os.environ.get("RECHECK", "1") != "0"             # 重跑时是否用当前质检规则重新检查已缓存的句子 (设为 0 则直接复用)
 PAUSE_MS = float(os.environ.get("PAUSE_MS", "130"))    # 多长的静音算"停顿"
 # 句首的这些词之后, 口语里本来就会自然停顿一下, 不算词内停顿
 OK_PAUSE_AFTER = ("那么", "所以呢", "所以", "不过", "可是", "后来", "当时", "然后", "而且", "好了", "好吧", "对啊")
@@ -340,7 +344,7 @@ def check(script: str, w: np.ndarray):
         bad.append(f"{label}={(g1 - g0) * 1000:.0f}ms")
 
     # 句首轻声起头: 模型有时会在句子最开头多生成一个很轻的字 (听感是 "他 他天天"), 识别工具会把它和后面的同一个字
-    # 合并, 所以逐字比对发现不了. 这里看波形: 从第一次出现可闻声音到进入正常音量, 如果隔了 0.15s 以上, 就算有问题.
+    # 合并, 所以逐字比对发现不了. 这里看波形: 从第一次出现可闻声音到进入正常音量, 如果隔了 LEAD_SEC (默认 0.25s) 以上, 就算有问题.
     win = int(SR * 0.01)
     n = min(len(w) // win, 60)   # 只看开头 0.6s
     lvl = 20 * np.log10(np.sqrt(np.mean(w[: n * win].reshape(n, win) ** 2, axis=1)) + 1e-9)
@@ -365,6 +369,11 @@ def passed(c: dict) -> bool:
     """合格: 没有单纯少读实词 (例如吞掉 "不"), 没有词内停顿, 识别工具听成别的字的字不超过 MAX_ASR_VARIANT."""
     g = grade(c)
     return g[0] == 0 and g[1] == 0 and g[2] <= MAX_ASR_VARIANT
+
+
+def next_seeds(done: int, n: int) -> list[int]:
+    """从第 done 次尝试起的 n 个 seed. 前几次用 SEEDS, 用完之后按次数派生, 保证重跑时不合格的句子每次都换新的 seed."""
+    return [SEEDS[i] if i < len(SEEDS) else 1000 + 7 * (i - len(SEEDS)) for i in range(done, done + n)]
 
 
 def main():
@@ -407,16 +416,29 @@ def main():
         if best and best.get("ok") and os.path.exists(wav_path):
             # 复用之前一定用当前的质检规则重新检查一遍: 规则改严之后, 旧缓存里 "合格" 的结论可能已经不成立
             w = np.array(sf.read(wav_path, dtype="float32")[0])
-            c = check(s, w)
-            if passed(c):
-                report.append(dict(i=i, spk=spk, s=s, c=c, seed=best["seed"], tries=0))
-                print(f"[{i}/{len(cues)}] 复用 (重新检查通过)  {s}", flush=True)
+            if not RECHECK:
+                # 不复核: 沿用缓存清单里记下的质检结果
+                report.append(dict(i=i, spk=spk, s=s, c=best, seed=best["seed"], tries=0))
+                print(f"[{i}/{len(cues)}] 复用  {s}", flush=True)
             else:
-                print(f"[{i}/{len(cues)}] 缓存按当前规则不合格, 重新合成 | 词内停顿: {' '.join(c['bad']) or '无'} | {s}", flush=True)
-                best = None
-        if best is None or not best.get("ok"):
+                c = check(s, w)
+                if passed(c):
+                    report.append(dict(i=i, spk=spk, s=s, c=c, seed=best["seed"], tries=0))
+                    print(f"[{i}/{len(cues)}] 复用 (重新检查通过)  {s}", flush=True)
+                else:
+                    print(f"[{i}/{len(cues)}] 缓存按当前规则不合格, 重新合成 | 词内停顿: {' '.join(c['bad']) or '无'} | {s}", flush=True)
+                    best = None
+        # 不重试不合格的句子: 上次合成的那一段音频还在, 就直接沿用
+        keep = best is not None and not best.get("ok") and not RETRY_FAILED and os.path.exists(wav_path)
+        if keep:
+            w = np.array(sf.read(wav_path, dtype="float32")[0])
+            report.append(dict(i=i, spk=spk, s=s, c=best, seed=best["seed"], tries=0))
+            print(f"[{i}/{len(cues)}] 沿用上次结果 (不合格, 未重试)  {s}", flush=True)
+        if best is None or (not best.get("ok") and not keep):
+            # 之前 (含上一次运行) 已经试过的次数: 旧版本的清单里没有记, 不合格的旧条目都是试满了 SEEDS 的
+            done = best.get("tries", len(SEEDS)) if best else 0
             best, w, n_ok, tries = None, None, 0, 0
-            for seed in SEEDS:
+            for seed in next_seeds(done, MAX_TRIES):
                 tries += 1
                 ts = time.time()
                 cand = voices[spk].synth(s, seed)
@@ -434,6 +456,7 @@ def main():
                     sf.write(wav_path, cand, SR)
                 if g == (0, 0, 0, 0) or (passed(c) and n_ok >= PERFECT_TRIES):
                     break
+            best["tries"] = done + tries
             best["ok"] = passed(best)
             manifest[s] = best
             json.dump(manifest, open(manifest_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
